@@ -1,9 +1,5 @@
 name: apk-release-13
-on:
-  push:
-    paths:
-      - 'apk-part-*'
-      - 'trigger-*'
+on: push
 permissions:
   contents: write
 jobs:
