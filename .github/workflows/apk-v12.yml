@@ -1,0 +1,23 @@
+name: apk-release
+on:
+  push:
+    paths:
+      - 'apk-part-*'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: join the parts
+        run: |
+          cat apk-part-* > egypt-life-1.2.apk
+          ls -l egypt-life-1.2.apk
+          echo "5771e5d0b161446a48b59e2a7cdee697be1cf452a522a7f5306fbc26b34427b9  egypt-life-1.2.apk" | sha256sum -c -
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete v1.2 --yes || true
+          gh release create v1.2 egypt-life-1.2.apk --title "EGYPT LIFE 1.2" --notes "EGYPT LIFE 3D 1.2 - Android 7+ (arm64): palms, static minimap, parked cars, phone screen"
