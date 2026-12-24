@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'apk-part-*'
+      - 'trigger-*'
 permissions:
   contents: write
 jobs:
