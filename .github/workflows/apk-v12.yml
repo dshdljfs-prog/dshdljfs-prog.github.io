@@ -14,7 +14,7 @@ jobs:
         run: |
           cat apk-part-* > egypt-life-1.4.apk
           ls -l egypt-life-1.4.apk
-          echo "15460a5d690de2b4a9344d1ace4aca44e0a0ca2c5328a586318584e345e16643  egypt-life-1.4.apk" | sha256sum -c -
+          echo "8df1c0e3eb9379158162a181606b0860fc38af8ace240edd8d756a3fb67682f1  egypt-life-1.4.apk" | sha256sum -c -
       - name: publish release
         env:
           GH_TOKEN: ${{ github.token }}
