@@ -1,4 +1,4 @@
-name: apk-release-14
+name: apk-release-15
 on:
   push:
     paths:
@@ -12,12 +12,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: join the parts
         run: |
-          cat apk-part-* > egypt-life-1.4.apk
-          ls -l egypt-life-1.4.apk
-          echo "8df1c0e3eb9379158162a181606b0860fc38af8ace240edd8d756a3fb67682f1  egypt-life-1.4.apk" | sha256sum -c -
+          cat apk-part-* > egypt-life-1.5.apk
+          ls -l egypt-life-1.5.apk
+          echo "dd70d26044a5f152c225f3b0dd36ea8c9a9197ddb2593b2dac8902066615e449  egypt-life-1.5.apk" | sha256sum -c -
       - name: publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v1.4 --yes || true
-          gh release create v1.4 egypt-life-1.4.apk --title "EGYPT LIFE 1.4" --notes "EGYPT LIFE 3D 1.4 - Android 7+ (arm64): car crash damage phase 1 - impact damage scaled by crash speed, crash and glass sounds, camera shake, engine and tyre damage, rollover on hard hits, damage readout on the speed dial"
+          gh release delete v1.5 --yes || true
+          gh release create v1.5 egypt-life-1.5.apk --title "EGYPT LIFE 1.5" --notes "EGYPT LIFE 3D 1.5 - Android 7+ (arm64): National Bank of Egypt branch you can walk into (lobby, teller counters, waiting chairs, ATMs, vault, queue screen) plus the bank app in the phone: open account, deposit, withdraw, ATM, transfer, card, bills, statement, local save. HUD respects the display safe area."
