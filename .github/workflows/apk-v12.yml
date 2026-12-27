@@ -1,4 +1,4 @@
-name: apk-release-15
+name: apk-release-16
 on:
   push:
     paths:
@@ -12,12 +12,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: join the parts
         run: |
-          cat apk-part-* > egypt-life-1.5.apk
-          ls -l egypt-life-1.5.apk
-          echo "dd70d26044a5f152c225f3b0dd36ea8c9a9197ddb2593b2dac8902066615e449  egypt-life-1.5.apk" | sha256sum -c -
+          cat apk-part-* > egypt-life-1.6.apk
+          ls -l egypt-life-1.6.apk
+          echo "f778e22b9f73d9a20a73d40e922b35fffbc3027ea09eae916af976e9c8710080  egypt-life-1.6.apk" | sha256sum -c -
       - name: publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v1.5 --yes || true
-          gh release create v1.5 egypt-life-1.5.apk --title "EGYPT LIFE 1.5" --notes "EGYPT LIFE 3D 1.5 - Android 7+ (arm64): National Bank of Egypt branch you can walk into (lobby, teller counters, waiting chairs, ATMs, vault, queue screen) plus the bank app in the phone: open account, deposit, withdraw, ATM, transfer, card, bills, statement, local save. HUD respects the display safe area."
+          gh release delete v1.6 --yes || true
+          gh release create v1.6 egypt-life-1.6.apk --title "EGYPT LIFE 1.6" --notes "EGYPT LIFE 3D 1.6 - Android 7+ (arm64): tuning garage with 13 slots and a live 3D preview, car paint, nitro button, bank branch with teller, name tags over the mechanic and the teller, the car no longer spawns on top of a parked taxi"
