@@ -1,0 +1,26 @@
+name: apk-release-17
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'apk-part-*'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: apk-release
+      - name: join the parts
+        run: |
+          cat apk-part-* > egypt-life-1.7.apk
+          ls -l egypt-life-1.7.apk
+          echo "b5dba7c6ba3c35a3a14700b445924088d2cbea7121b1c6fe80a83b3c70c12f95  egypt-life-1.7.apk" | sha256sum -c -
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete v1.7 --yes || true
+          gh release create v1.7 egypt-life-1.7.apk --title "EGYPT LIFE 1.7" --notes "EGYPT LIFE 3D 1.7 - Android 7+ (arm64): tuning garage with 13 slots and a live 3D preview, car paint, nitro button, bank branch with teller, name tags over the mechanic and the teller, the car no longer spawns on top of a parked taxi"
