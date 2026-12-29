@@ -17,10 +17,19 @@ jobs:
         run: |
           cat apk-part-* > egypt-life-1.8.apk
           ls -l egypt-life-1.8.apk
-          echo "5640a5f5c411e709836c92e0a092625e990cf5d41af41040a0d1a43c7da8d4e1  egypt-life-1.8.apk" | sha256sum -c -
-      - name: publish release
+          echo "d9596181e887eebc577e24fb704fe884b78557e3a02fa617ad480c83ea7c409d  egypt-life-1.8.apk" | sha256sum -c -
+      - name: publish to a temp tag first, verify, then swap
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh release delete v1.8-tmp --yes || true
+          gh release create v1.8-tmp egypt-life-1.8.apk --title "EGYPT LIFE 1.8 (temp)" --notes "temp upload, replaced by v1.8 after verification"
+          gh release download v1.8-tmp -p 'egypt-life-1.8.apk' -O check.apk
+          ls -l check.apk
+          test "$(stat -c %s check.apk)" = "$(stat -c %s egypt-life-1.8.apk)"
+          echo "d9596181e887eebc577e24fb704fe884b78557e3a02fa617ad480c83ea7c409d  check.apk" | sha256sum -c -
+          test "$(head -c 2 check.apk)" = "PK"
+          echo "temp asset verified, swapping v1.8"
           gh release delete v1.8 --yes || true
           gh release create v1.8 egypt-life-1.8.apk --title "EGYPT LIFE 1.8" --notes "EGYPT LIFE 3D 1.8 - Android 7+ (arm64): الميكانيكي بطول طبيعي وواقف على الأرض، منظور أول شغال (زرار الكاميرا)، عصا تحكم فيها منطقة ميتة وحساسية أهدى، تليفون جوّه اللعبة بفتح لوحة تحكم بالرقم 01276461885 (فلوس اللاعب، وضع الوقود اللا نهائي، رسالة للاعب)، سرعة المشي والجري متطابقة مع حركة الرجل فمفيش زحلقة، ولافتات العربي مش هتتقري مقلوبة من أي ناحية"
+          gh release delete v1.8-tmp --yes
