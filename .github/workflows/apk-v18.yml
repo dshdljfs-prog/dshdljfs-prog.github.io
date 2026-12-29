@@ -1,0 +1,26 @@
+name: apk-release-18
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'apk-part-*'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: apk-release
+      - name: join the parts
+        run: |
+          cat apk-part-* > egypt-life-1.8.apk
+          ls -l egypt-life-1.8.apk
+          echo "5640a5f5c411e709836c92e0a092625e990cf5d41af41040a0d1a43c7da8d4e1  egypt-life-1.8.apk" | sha256sum -c -
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete v1.8 --yes || true
+          gh release create v1.8 egypt-life-1.8.apk --title "EGYPT LIFE 1.8" --notes "EGYPT LIFE 3D 1.8 - Android 7+ (arm64): الميكانيكي بطول طبيعي وواقف على الأرض، منظور أول شغال (زرار الكاميرا)، عصا تحكم فيها منطقة ميتة وحساسية أهدى، تليفون جوّه اللعبة بفتح لوحة تحكم بالرقم 01276461885 (فلوس اللاعب، وضع الوقود اللا نهائي، رسالة للاعب)، سرعة المشي والجري متطابقة مع حركة الرجل فمفيش زحلقة، ولافتات العربي مش هتتقري مقلوبة من أي ناحية"
